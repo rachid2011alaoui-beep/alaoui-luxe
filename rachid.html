@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>ALAOUI LUX | Luxury Cars</title>
+
+<style>
+body{margin:0;font-family:Arial;background:#111;color:white}
+header{background:black;padding:20px 40px;display:flex;justify-content:space-between;align-items:center}
+header h1{color:gold;letter-spacing:4px}
+nav a{color:white;margin-left:20px;text-decoration:none}
+nav a:hover{color:gold}
+.hero{height:80vh;background:url("https://images.unsplash.com/photo-1502877338535-766e1452684a") center/cover;display:flex;align-items:center;justify-content:center}
+.hero h2{background:rgba(0,0,0,0.7);padding:20px;border:2px solid gold}
+.section{padding:60px}
+.section h2{text-align:center;color:gold;margin-bottom:40px}
+.cars{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:30px}
+.car{background:#1a1a1a;border-radius:12px;overflow:hidden;cursor:pointer;transition:0.3s}
+.car:hover{transform:scale(1.05)}
+.car img{width:100%;height:200px;object-fit:cover}
+.car div{padding:20px}
+.car h3{color:gold}
+button{background:gold;color:black;border:none;padding:12px;width:100%;font-weight:bold;cursor:pointer}
+button:hover{background:white}
+form{max-width:600px;margin:auto}
+input,textarea{width:100%;padding:12px;margin-bottom:15px}
+.hidden{display:none}
+footer{background:black;text-align:center;padding:30px}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>ALAOUI LUX</h1>
+<nav>
+<a href="#" onclick="home()">Accueil</a>
+<a href="#" onclick="order()">Commander</a>
+</nav>
+</header>
+
+<div id="home">
+
+<div class="hero">
+<h2>Luxury Cars • Prestige • Performance</h2>
+</div>
+
+<div class="section">
+<h2>Nos Voitures</h2>
+
+<div class="cars">
+
+<div class="car" onclick="show('Ferrari SF90','420 000 €','2023','V8 Hybride','1000 ch','2.5 s','https://images.unsplash.com/photo-1617814076079-7e5f0cd996c4')">
+<img src="https://images.unsplash.com/photo-1617814076079-7e5f0cd996c4">
+<div><h3>Ferrari SF90</h3><p>420 000 €</p></div>
+</div>
+
+<div class="car" onclick="show('Lamborghini Aventador','510 000 €','2022','V12','770 ch','2.9 s','https://images.unsplash.com/photo-1628519592419-bf2d4a6eec76')">
+<img src="https://images.unsplash.com/photo-1628519592419-bf2d4a6eec76">
+<div><h3>Lamborghini Aventador</h3><p>510 000 €</p></div>
+</div>
+
+<div class="car" onclick="show('Bugatti Chiron','2 800 000 €','2023','W16','1500 ch','2.4 s','https://images.unsplash.com/photo-1614200187524-dc4b892acf16')">
+<img src="https://images.unsplash.com/photo-1614200187524-dc4b892acf16">
+<div><h3>Bugatti Chiron</h3><p>2 800 000 €</p></div>
+</div>
+
+<div class="car" onclick="show('Rolls-Royce Phantom','520 000 €','2023','V12','563 ch','5.1 s','https://images.unsplash.com/photo-1603386329225-868f9b1d0ae1')">
+<img src="https://images.unsplash.com/photo-1603386329225-868f9b1d0ae1">
+<div><h3>Rolls-Royce Phantom</h3><p>520 000 €</p></div>
+</div>
+
+<div class="car" onclick="show('Mercedes G63 AMG','210 000 €','2022','V8 Biturbo','585 ch','4.5 s','https://images.unsplash.com/photo-1605559424843-9e4c6e7d7a1c')">
+<img src="https://images.unsplash.com/photo-1605559424843-9e4c6e7d7a1c">
+<div><h3>Mercedes G63 AMG</h3><p>210 000 €</p></div>
+</div>
+
+<div class="car" onclick="show('Porsche 911 Turbo S','260 000 €','2023','Flat-6','650 ch','2.7 s','https://images.unsplash.com/photo-1617814090908-1d1e9d8c12c6')">
+<img src="https://images.unsplash.com/photo-1617814090908-1d1e9d8c12c6">
+<div><h3>Porsche 911 Turbo S</h3><p>260 000 €</p></div>
+</div>
+
+<div class="car" onclick="show('Bentley Continental GT','330 000 €','2023','W12','635 ch','3.7 s','https://images.unsplash.com/photo-1601924638867-3ec6b18cfa2b')">
+<img src="https://images.unsplash.com/photo-1601924638867-3ec6b18cfa2b">
+<div><h3>Bentley Continental GT</h3><p>330 000 €</p></div>
+</div>
+
+<div class="car" onclick="show('Lamborghini Urus','260 000 €','2023','V8','650 ch','3.6 s','https://images.unsplash.com/photo-1617658409959-7a9c8c87e3c5')">
+<img src="https://images.unsplash.com/photo-1617658409959-7a9c8c87e3c5">
+<div><h3>Lamborghini Urus</h3><p>260 000 €</p></div>
+</div>
+
+</div>
+</div>
+
+<div class="section" id="order">
+<h2>Passer la Commande</h2>
+<form>
+<input placeholder="Nom complet" required>
+<input type="email" placeholder="Email" required>
+<input placeholder="Voiture souhaitée">
+<textarea placeholder="Message"></textarea>
+<button>Envoyer la commande</button>
+</form>
+</div>
+
+</div>
+
+<div id="detail" class="hidden section">
+<h2 id="n"></h2>
+<img id="i" style="width:100%;max-height:400px;object-fit:cover;border-radius:10px">
+<p><b>Prix :</b> <span id="p"></span></p>
+<p><b>Année :</b> <span id="y"></span></p>
+<p><b>Moteur :</b> <span id="e"></span></p>
+<p><b>Puissance :</b> <span id="pw"></span></p>
+<p><b>0–100 km/h :</b> <span id="s"></span></p>
+<button onclick="home()">⬅ Retour</button>
+<button onclick="order()">Commander</button>
+</div>
+
+<footer>
+<p>© 2025 ALAOUI LUX</p>
+</footer>
+
+<script>
+function show(n,p,y,e,pw,s,i){
+homeDiv.classList.add("hidden");
+detail.classList.remove("hidden");
+document.getElementById("n").innerText=n;
+document.getElementById("p").innerText=p;
+document.getElementById("y").innerText=y;
+document.getElementById("e").innerText=e;
+document.getElementById("pw").innerText=pw;
+document.getElementById("s").innerText=s;
+document.getElementById("i").src=i;
+}
+function home(){
+detail.classList.add("hidden");
+homeDiv.classList.remove("hidden");
+scrollTo(0,0);
+}
+function order(){
+home();
+setTimeout(()=>document.getElementById("order").scrollIntoView({behavior:"smooth"}),200);
+}
+const homeDiv=document.getElementById("home");
+const detail=document.getElementById("detail");
+</script>
+
+</body>
+</html>
